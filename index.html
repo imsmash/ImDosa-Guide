@@ -23,6 +23,7 @@
     --border: #35363f;
     --gold: #d4af37;
     --gold-dim: #a8892a;
+    --radius: 10px;
     --radius-sm: 6px;
     --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --mono: "SFMono-Regular", Consolas, monospace;
@@ -192,7 +193,6 @@
     background: var(--bg); border: 1px solid var(--gold-dim);
     border-radius: var(--radius-sm); padding: 4px 10px; color: var(--gold);
   }
-  .combo-note { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
   .combo-step { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .combo-annotation { font-size: 10px; color: var(--text-muted); white-space: nowrap; min-height: 14px; }
   .filler-key { border-color: var(--gold-dim); color: var(--gold); }
@@ -202,6 +202,7 @@
   .step-label.teleport { background: #1f1a2e; color: #b08ee0; border: 1px solid #4a3570; }
   .step-label.damage { background: #2e2710; color: #d4af37; border: 1px solid #5a4a18; }
   .step-label.recc { background: #2a1010; color: #e05555; border: 1px solid #6a2020; }
+  .step-label.dpshred { background: #1a1a2e; color: #6a8ee0; border: 1px solid #2a3a70; }
   .step-label.filler { background: #1a2a1e; color: #7ec48a; border: 1px solid #2a4a30; }
   .step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; flex: 1; }
   .skill-ref { color: var(--gold); font-weight: 600; font-family: var(--mono); font-size: 12px; }
@@ -224,8 +225,8 @@
   .faq-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-sm); background: #2e2710; color: var(--gold); border: 1px solid #5a4a18; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
   .faq-icon { width: 20px; height: 20px; border-radius: 4px; vertical-align: middle; margin: 0 2px; object-fit: cover; }
   .faq-a { font-size: 14px; color: var(--text-muted); line-height: 1.7; padding-left: 32px; }
-  .divider { height: 1px; background: var(--border); margin: 1rem 0; }
   .lock-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 8px 0; }
+  .lock-item { display: inline-flex; align-items: center; gap: 8px; }
   .lock-row img { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }
 
   /* ============================================================
@@ -234,11 +235,8 @@
   @media (max-width: 500px) {
     body { padding: 1rem 0.75rem; }
     .guide-header { flex-direction: column; gap: 0.75rem; }
-    .skill-meta { width: 110px; }
-    .skill-badge-col { width: 80px; }
     .skill-name { font-size: 10px; }
     .skill-desc { font-size: 12px; }
-    .skill-text-col { font-size: 12px; }
     .combo-sequence { gap: 10px; }
     .combo-key { font-size: 12px; padding: 3px 8px; }
     .combo-annotation { font-size: 9px; }
@@ -257,7 +255,7 @@
       <p style="font-size:11px;color:var(--text-muted);margin-top:2px">Last revised: June 18, 2026</p>
       <p>Node War / Siege focused. Kept short on purpose.</p>
     </div>
-    <a class="twitch-link" href="https://www.twitch.tv/imsmash" target="_blank">
+    <a class="twitch-link" href="https://www.twitch.tv/imsmash" target="_blank" rel="noopener noreferrer">
       <svg class="twitch-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/>
       </svg>
@@ -281,21 +279,21 @@
        Edit the href links and labels below
   ============================================================ -->
   <div id="gear" class="section active">
-    <div style="font-size:12px;color:var(--text-muted);line-height:1.6;padding:0.6rem 0.85rem;background:var(--bg-secondary);border-radius:var(--border-radius-md);margin-bottom:1rem;border-left:3px solid var(--gold-dim);">
+    <div style="font-size:12px;color:var(--text-muted);line-height:1.6;padding:0.6rem 0.85rem;background:var(--bg-secondary);border-radius:var(--radius-sm);margin-bottom:1rem;border-left:3px solid var(--gold-dim);">
       ⚠️ This guide is still a <strong style="color:var(--text)">work in progress</strong>. If you spot any mistakes, typos, or anything that needs fixing, please reach out via Discord <strong style="color:var(--text)">@imsmash</strong> or let me know when I'm live on Twitch.
     </div>
     <div class="card">
       <div class="link-row">
         <div class="link-label">Gear<span>Full character build</span></div>
-        <a class="link-btn" href="https://garmoth.com/character/ImSmash" target="_blank">View on Garmoth →</a>
+        <a class="link-btn" href="https://garmoth.com/character/ImSmash" target="_blank" rel="noopener noreferrer">View on Garmoth →</a>
       </div>
       <div class="link-row">
         <div class="link-label">Add-ons<span>Skill add-on choices with reasoning</span></div>
-        <a class="link-btn" href="https://garmoth.com/skill-addon-planner/imsmash" target="_blank">View on Garmoth →</a>
+        <a class="link-btn" href="https://garmoth.com/skill-addon-planner/imsmash" target="_blank" rel="noopener noreferrer">View on Garmoth →</a>
       </div>
       <div class="link-row">
         <div class="link-label">Crystals<span>Crystal setup with reasoning</span></div>
-        <a class="link-btn" href="https://garmoth.com/crystal-planner/imsmash" target="_blank">View on Garmoth →</a>
+        <a class="link-btn" href="https://garmoth.com/crystal-planner/imsmash" target="_blank" rel="noopener noreferrer">View on Garmoth →</a>
       </div>
     </div>
   </div>
@@ -359,7 +357,7 @@
           <span class="step-desc"><span class="skill-ref">C → RMB</span> teleports you to the target - <span class="prot-sa">SA</span> → <span class="prot-if">iFrame</span> → <span class="prot-sa">SA</span>, ending with a Knockdown.</span>
         </div>
         <div class="combo-step-row">
-          <span class="step-label" style="background:#1a1a2e;color:#6a8ee0;border:1px solid #2a3a70;width:70px;text-align:center">DP Shred</span>
+          <span class="step-label dpshred">DP Shred</span>
           <span class="step-desc"><span class="skill-ref">F F</span> keeps you in SA, repositions slightly, applies double -DP debuff and deals damage. If F F feels too slow, you can substitute it with <span class="skill-ref">Space Bar</span> - you sacrifice a bit of damage for a faster skill.</span>
         </div>
         <div class="combo-step-row">
@@ -389,20 +387,20 @@
     <div class="card">
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>How do you teleport so far?</div>
-        <div class="faq-a">It's <img class="faq-icon" src="icons/Prime_Cloud_General.webp"> C (Cloud General) into <img class="faq-icon" src="icons/Flow_Virga_Shaft.webp"> RMB (Virga Shaft). Cloud General semi-randomly picks a target and will try to knock them back - there are some weird mechanics about it I won't get into. But there's a specific interaction where after using Cloud General, your Virga Shaft distance is greatly increased. If you do it correctly it can teleport you a massive distance, and yes - even vertically up terrain. There is a max distance and the terrain plays a huge role in how far you can go. Best advice I can offer is getting a friend and testing out how far you can go on different levels of terrain to get a feel for it yourself.</div>
+        <div class="faq-a">It's <img class="faq-icon" src="icons/Prime_Cloud_General.webp" alt="Cloud General"> C (Cloud General) into <img class="faq-icon" src="icons/Flow_Virga_Shaft.webp" alt="Virga Shaft"> RMB (Virga Shaft). Cloud General semi-randomly picks a target and will try to knock them back - there are some weird mechanics about it I won't get into. But there's a specific interaction where after using Cloud General, your Virga Shaft distance is greatly increased. If you do it correctly it can teleport you a massive distance, and yes - even vertically up terrain. There is a max distance and the terrain plays a huge role in how far you can go. Best advice I can offer is getting a friend and testing out how far you can go on different levels of terrain to get a feel for it yourself.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>How do you manage your stamina?</div>
-        <div class="faq-a"><img class="faq-icon" src="icons/Absolute_Cloud_Shield.webp"> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in <img class="faq-icon" src="icons/Prime_Flow_Blinding_Slash.webp"> F F and <img class="faq-icon" src="icons/Flow_Oblique_Cleave.webp"> Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. Avoid spamming <img class="faq-icon" src="icons/Flow_Velum_Slash.webp"> LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>
+        <div class="faq-a"><img class="faq-icon" src="icons/Absolute_Cloud_Shield.webp" alt="Cloud Shield"> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in <img class="faq-icon" src="icons/Prime_Flow_Blinding_Slash.webp" alt="Blinding Slash"> F F and <img class="faq-icon" src="icons/Flow_Oblique_Cleave.webp" alt="Oblique Cleave"> Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. Avoid spamming <img class="faq-icon" src="icons/Flow_Velum_Slash.webp" alt="Velum Slash"> LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>I keep getting CC'd out of S F (Cloud Shield), help!</div>
-        <div class="faq-a">It's best to use <img class="faq-icon" src="icons/Absolute_Cloud_Shield.webp"> S F after you use some other skill to break the distance or grant yourself some protection. For example, using <img class="faq-icon" src="icons/Flow_Cloud_Drift.webp"> A/D RMB (Flow: Cloud Drift), <img class="faq-icon" src="icons/Stratus_Shift.webp"> Shift A/D (Stratus Shift), or <img class="faq-icon" src="icons/Moonlit_Haze.webp"> Shift Z (Moonlit Haze) before S F can help reduce the risk of getting hit accelerated out of S F and the move ending early. However, frame drops can still happen and cause it. Note this isn't a 100% guarantee it won't happen - it's just to mitigate it.</div>
+        <div class="faq-a">It's best to use <img class="faq-icon" src="icons/Absolute_Cloud_Shield.webp" alt="Cloud Shield"> S F after you use some other skill to break the distance or grant yourself some protection. For example, using <img class="faq-icon" src="icons/Flow_Cloud_Drift.webp" alt="Cloud Drift"> A/D RMB (Flow: Cloud Drift), <img class="faq-icon" src="icons/Stratus_Shift.webp" alt="Stratus Shift"> Shift A/D (Stratus Shift), or <img class="faq-icon" src="icons/Moonlit_Haze.webp" alt="Moonlit Haze"> Shift Z (Moonlit Haze) before S F can help reduce the risk of getting hit accelerated out of S F and the move ending early. However, frame drops can still happen and cause it. Note this isn't a 100% guarantee it won't happen - it's just to mitigate it.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>What does Q (Prime: Wind Shear) do?</div>
-        <div class="faq-a"><img class="faq-icon" src="icons/Loop_Wind_Shear.webp"> Prime: Wind Shear is enhanced by the skill enhancement Loop: Wind Shear. When you successfully block a skill with it, you heal 1000HP and enter SA with a 99% DR bonus. At the same time it knocks back nearby enemies - you can immediately follow up with <img class="faq-icon" src="icons/Flow_Virga_Shaft.webp"> RMB (Virga Shaft) to knock down any knocked back targets. The AoE on the knockback is pretty large so it can catch multiple people.</div>
-        <div class="faq-a" style="margin-top:0.6rem;padding-left:32px">The other thing worth knowing is that Q acts as a cancel for almost any animation. Mid-cast into <img class="faq-icon" src="icons/Prime_Autumnal_Blitz.webp"> Shift E? Press Q to cancel it. Stuck in the <img class="faq-icon" src="icons/Prime_Flow_Blinding_Slash.webp"> F F animation? Press Q to get out. It's one of the most useful tools on the kit for staying fluid and not getting caught in a bad animation.</div>
+        <div class="faq-a"><img class="faq-icon" src="icons/Loop_Wind_Shear.webp" alt="Wind Shear"> Prime: Wind Shear is enhanced by the skill enhancement Loop: Wind Shear. When you successfully block a skill with it, you heal 1000HP and enter SA with a 99% DR bonus. At the same time it knocks back nearby enemies - you can immediately follow up with <img class="faq-icon" src="icons/Flow_Virga_Shaft.webp" alt="Virga Shaft"> RMB (Virga Shaft) to knock down any knocked back targets. The AoE on the knockback is pretty large so it can catch multiple people.</div>
+        <div class="faq-a" style="margin-top:0.6rem;padding-left:32px">The other thing worth knowing is that Q acts as a cancel for almost any animation. Mid-cast into <img class="faq-icon" src="icons/Prime_Autumnal_Blitz.webp" alt="Autumnal Blitz"> Shift E? Press Q to cancel it. Stuck in the <img class="faq-icon" src="icons/Prime_Flow_Blinding_Slash.webp" alt="Blinding Slash"> F F animation? Press Q to get out. It's one of the most useful tools on the kit for staying fluid and not getting caught in a bad animation.</div>
       </div>
     </div>
     <div style="font-size:11px;color:var(--text-muted);line-height:1.6;margin-top:2rem;padding:0 0.25rem;">
@@ -435,6 +433,9 @@ const ICONS = {
   "Flow_Fog_Scatter": "icons/Flow_Fog_Scatter.webp",
   "Dual_Slash": "icons/Dual_Slash.webp",
   "Moonlit_Haze": "icons/Moonlit_Haze.webp",
+  "Reverse_Blade_Waltz": "icons/Reverse_Blade_Waltz.webp",
+  "Prime_Cloud_Legion": "icons/Prime_Cloud_Legion.webp",
+  "Absolute_Blade_Waltz": "icons/Absolute_Blade_Waltz.webp",
   "Loop_Wind_Shear": "icons/Loop_Wind_Shear.webp",
   "Prime_Cloudspire": "icons/Prime_Cloudspire.webp",
   "Cloud_Step": "icons/Cloud_Step.webp",
@@ -463,6 +464,7 @@ const UNP = `<span class="badge badge-unp">Unprotected</span>`;
 const IF  = `<span class="badge badge-if">iFrame → SA</span>`;
 const IF_ONLY = `<span class="badge badge-iframe">iFrame</span>`;
 const SA_UNP = `<span class="badge badge-sa">SA</span><span style="font-size:11px;color:var(--text-muted);margin:0 3px">→</span><span class="badge badge-unp">Unprotected</span>`;
+const FG_SA = `<span class="badge badge-fg">FG</span><span style="font-size:11px;color:var(--text-muted);margin:0 3px">→</span><span class="badge badge-sa">SA</span>`;
 const SA_IF_SA = `<span class="badge badge-sa">SA</span><span style="font-size:11px;color:var(--text-muted);margin:0 3px">→</span><span class="badge badge-if">iFrame → SA</span>`;
 
 // ============================================================
@@ -472,6 +474,13 @@ const SA_IF_SA = `<span class="badge badge-sa">SA</span><span style="font-size:1
 // Badge options: SA, FG, UNP, or '' for none
 // ============================================================
 document.getElementById('skill-card').innerHTML = `
+<div class="skill-group">
+  <div class="skill-group-title">Skill Enhancements (Rebams)</div>
+  ${row('Loop_Wind_Shear','Q','Loop: Wind Shear',FG_SA,'Enhances Prime: Wind Shear. FG while active. If it blocks a hit, you heal 1000 HP and go into SA with 99% DR. If nothing hits you, it stays FG. Knocks back nearby enemies - follow up with Virga Shaft. See FAQ.')}
+  ${row('Dual_Slash','Shift X','Dual Slash',UNP,'Stiffen into KD. Risky but covers distance. Fast CC.')}
+  ${row('Moonlit_Haze','Shift Z','Moonlit Haze',IF_ONLY,'On-demand iFrame. Disengage, dodge grabs, bait big skills.')}
+  ${row('Reverse_Blade_Waltz','Shift Z','Reverse: Blade Waltz',SA,'Alternative to Moonlit Haze on Shift Z. Quick SA filler damage. Great if you need more SA damage trading skills in your rotation.')}
+</div>
 <div class="skill-group">
   <div class="skill-group-title">Main Damage</div>
   ${row('Prime_Taeguk_IV','Shift Q','Prime: Taeguk IV',SA,'Core damage. Use Shift Q and Shift C together as your main burst damage.')}
@@ -500,9 +509,16 @@ document.getElementById('skill-card').innerHTML = `
 <div class="skill-group">
   <div class="skill-group-title">Lock These Skills</div>
   <div class="lock-row">
-    <span class="badge badge-lock">Lock</span>${img('Prime_Cloudveil')}<span style="font-size:13px">Prime: Cloudveil</span>
-    <span class="badge badge-lock">Lock</span>${img('Absolute_Downpour')}<span style="font-size:13px">Absolute: Downpour</span>
-    <span class="badge badge-lock">Lock</span>${img('Flow_Fog_Scatter')}<span style="font-size:13px">Flow: Fog Scatter</span>
+    <span class="lock-item"><span class="badge badge-lock">Lock</span>${img('Prime_Cloudveil')}<span style="font-size:13px">Prime: Cloudveil</span></span>
+    <span class="lock-item"><span class="badge badge-lock">Lock</span>${img('Absolute_Downpour')}<span style="font-size:13px">Absolute: Downpour</span></span>
+    <span class="lock-item"><span class="badge badge-lock">Lock</span>${img('Flow_Fog_Scatter')}<span style="font-size:13px">Flow: Fog Scatter</span></span>
+  </div>
+</div>
+<div class="skill-group">
+  <div class="skill-group-title">Hotbar Skills</div>
+  <div class="lock-row">
+    <span class="lock-item">${img('Prime_Cloud_Legion')}<span style="font-size:13px">Prime: Cloud Legion</span></span>
+    <span class="lock-item">${img('Absolute_Blade_Waltz')}<span style="font-size:13px">Absolute: Blade Waltz</span></span>
   </div>
 </div>`;
 
