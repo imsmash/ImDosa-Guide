@@ -110,6 +110,15 @@
   .link-row:last-child { border-bottom: none; padding-bottom: 0; }
   .link-label { font-size: 14px; }
   .link-label span { font-size: 12px; color: var(--text-muted); display: block; margin-top: 2px; }
+  .link-label span.tip {
+    margin: 6px 0 0; padding: 5px 10px; color: var(--text); width: fit-content;
+    background: var(--bg-secondary); border-left: 2px solid var(--gold-dim);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .link-label span.tip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; }
+  .link-label .tip-row span { margin-top: 0; }
+  .link-label span.tip-row + span.tip { margin-top: 4px; }
+  .link-label span.tip strong { color: var(--gold); font-weight: 600; margin-right: 4px; }
   .link-btn {
     font-size: 12px; padding: 5px 14px;
     border-radius: var(--radius-sm); border: 1px solid var(--border);
@@ -317,7 +326,7 @@
         <a class="link-btn" href="https://garmoth.com/skill-addon-planner/imsmash" target="_blank" rel="noopener noreferrer">View on Garmoth →</a>
       </div>
       <div class="link-row">
-        <div class="link-label">Crystals<span>Crystal setup with reasoning</span></div>
+        <div class="link-label">Crystals<span class="tip-row"><span class="tip"><strong>Uncapped</strong> ImHybrid</span><span>Swap one All AP crystal for DR or Accuracy if needed.</span></span><span class="tip"><strong>Capped</strong> ImT2</span></div>
         <a class="link-btn" href="https://garmoth.com/crystal-planner/imsmash" target="_blank" rel="noopener noreferrer">View on Garmoth →</a>
       </div>
     </div>
