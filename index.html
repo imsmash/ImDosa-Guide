@@ -252,8 +252,8 @@
     <div class="guide-header-text">
       <h1>ImDosa - Succession Dosa PvP Guide</h1>
       <p style="font-size:12px;color:var(--gold-dim);margin-top:2px">by ImSmash</p>
-      <p style="font-size:11px;color:var(--text-muted);margin-top:2px">Last revised: June 18, 2026</p>
-      <p>Node War / Siege focused. Kept short on purpose.</p>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:2px">Last revised: December 19, 2026</p>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:6px">Questions or fixes? Discord: <strong style="color:var(--text)">@imsmash</strong></p>
     </div>
     <a class="twitch-link" href="https://www.twitch.tv/imsmash" target="_blank" rel="noopener noreferrer">
       <svg class="twitch-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -279,9 +279,6 @@
        Edit the href links and labels below
   ============================================================ -->
   <div id="gear" class="section active">
-    <div style="font-size:12px;color:var(--text-muted);line-height:1.6;padding:0.6rem 0.85rem;background:var(--bg-secondary);border-radius:var(--radius-sm);margin-bottom:1rem;border-left:3px solid var(--gold-dim);">
-      ⚠️ This guide is still a <strong style="color:var(--text)">work in progress</strong>. If you spot any mistakes, typos, or anything that needs fixing, please reach out via Discord <strong style="color:var(--text)">@imsmash</strong> or let me know when I'm live on Twitch.
-    </div>
     <div class="card">
       <div class="link-row">
         <div class="link-label">Gear<span>Full character build</span></div>
@@ -391,7 +388,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>How do you manage your stamina?</div>
-        <div class="faq-a"><img class="faq-icon" src="icons/Absolute_Cloud_Shield.webp" alt="Cloud Shield"> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in <img class="faq-icon" src="icons/Prime_Flow_Blinding_Slash.webp" alt="Blinding Slash"> F F and <img class="faq-icon" src="icons/Flow_Oblique_Cleave.webp" alt="Oblique Cleave"> Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. Avoid spamming <img class="faq-icon" src="icons/Flow_Velum_Slash.webp" alt="Velum Slash"> LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>
+        <div class="faq-a"><img class="faq-icon" src="icons/Absolute_Cloud_Shield.webp" alt="Cloud Shield"> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in <img class="faq-icon" src="icons/Prime_Flow_Blinding_Slash.webp" alt="Blinding Slash"> F F and <img class="faq-icon" src="icons/Flow_Oblique_Cleave.webp" alt="Oblique Cleave"> Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. <img class="faq-icon" src="icons/Absolute_Blade_Waltz.webp" alt="Absolute Blade Waltz"> Absolute: Blade Waltz from your hotbar also regens stamina. Avoid spamming <img class="faq-icon" src="icons/Flow_Velum_Slash.webp" alt="Velum Slash"> LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>I keep getting CC'd out of S F (Cloud Shield), help!</div>
@@ -434,6 +431,7 @@ const ICONS = {
   "Dual_Slash": "icons/Dual_Slash.webp",
   "Moonlit_Haze": "icons/Moonlit_Haze.webp",
   "Reverse_Blade_Waltz": "icons/Reverse_Blade_Waltz.webp",
+  "Evasion": "icons/Evasion.webp",
   "Prime_Cloud_Legion": "icons/Prime_Cloud_Legion.webp",
   "Absolute_Blade_Waltz": "icons/Absolute_Blade_Waltz.webp",
   "Loop_Wind_Shear": "icons/Loop_Wind_Shear.webp",
@@ -512,6 +510,7 @@ document.getElementById('skill-card').innerHTML = `
     <span class="lock-item"><span class="badge badge-lock">Lock</span>${img('Prime_Cloudveil')}<span style="font-size:13px">Prime: Cloudveil</span></span>
     <span class="lock-item"><span class="badge badge-lock">Lock</span>${img('Absolute_Downpour')}<span style="font-size:13px">Absolute: Downpour</span></span>
     <span class="lock-item"><span class="badge badge-lock">Lock</span>${img('Flow_Fog_Scatter')}<span style="font-size:13px">Flow: Fog Scatter</span></span>
+    <span class="lock-item"><span class="badge badge-lock">Lock</span>${img('Evasion')}<span style="font-size:13px">Evasion</span></span>
   </div>
 </div>
 <div class="skill-group">
@@ -537,7 +536,7 @@ document.getElementById('move-card').innerHTML = `
   ${row('Moonlit_Haze','Shift Z','Moonlit Haze',IF_ONLY,'On-demand iframe. Disengage, dodge grabs, bait big skills.')}
   ${row('Flow_Velum_Slash','LMB (off CD)','Flow: Velum Slash',IF_ONLY,'Spammable. Extra distance after movement skills. Knockback while off CD. Unprotected on CD. Can burn stamina too quickly if you\'re not paying attention.')}
 </div>
-<div class="move-note"><strong>Stamina management:</strong> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in F F and Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. Avoid spamming LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>`;
+<div class="move-note"><strong>Stamina management:</strong> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in F F and Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. Absolute: Blade Waltz from your hotbar also regens stamina. Avoid spamming LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>`;
 
 // ============================================================
 // TAB SWITCHING - no need to edit
