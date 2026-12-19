@@ -175,6 +175,9 @@
   .badge-if  { background: #1f1a2e; color: #b08ee0; border: 1px solid #4a3570; }
   .badge-iframe { background: #2a1010; color: #e05555; border: 1px solid #6a2020; }
 
+  .crystal-line { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .crystal { display: inline-flex; align-items: center; gap: 7px; }
+  .crystal-icon { width: 26px; height: 26px; border-radius: 5px; object-fit: cover; flex-shrink: 0; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     font-size: 13px; padding: 4px 12px; border-radius: var(--radius-sm);
@@ -295,6 +298,7 @@
     <button class="tab" onclick="showTab('skills',this)">Skills</button>
     <button class="tab" onclick="showTab('combos',this)">Combos</button>
     <button class="tab" onclick="showTab('movement',this)">Movement</button>
+    <button class="tab" onclick="showTab('aos',this)">AOS</button>
     <button class="tab" onclick="showTab('faq',this)">FAQ</button>
   </div>
 
@@ -425,6 +429,16 @@
   </div>
 
   <!-- ============================================================
+       AOS TAB - gear, crystals and accessories (rendered by JS below)
+  ============================================================ -->
+  <div id="aos" class="section">
+    <div class="card">
+      <div class="combo-context" style="margin-bottom:0.75rem">AOS uses its own gear set, separate from my uncapped and capped setups.</div>
+      <div id="aos-card"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
        FAQ TAB
        Add/edit questions and answers here
   ============================================================ -->
@@ -481,6 +495,14 @@ const ICONS = {
   "Reverse_Blade_Waltz": "icons/Reverse_Blade_Waltz.webp",
   "Evasion": "icons/Evasion.webp",
   "Morning_Fog": "icons/Morning_Fog.webp",
+  "Secruas_Flaming_Crystal": "icons/Secruas_Flaming_Crystal.webp",
+  "Crystal_of_Sacred_Darkness": "icons/Crystal_of_Sacred_Darkness.webp",
+  "Magic_Crystal_of_Infinity_Max_HP": "icons/Magic_Crystal_of_Infinity_Max_HP.webp",
+  "Time_Spirits_Crystal_Plunder": "icons/Time_Spirits_Crystal_Plunder.webp",
+  "Missing_Captains_Crystal_Sail": "icons/Missing_Captains_Crystal_Sail.webp",
+  "Ultimate_Combined_Magic_Crystal_Hoom": "icons/Ultimate_Combined_Magic_Crystal_Hoom.webp",
+  "Glorious_Crystal_of_Gallantry_Olucas": "icons/Glorious_Crystal_of_Gallantry_Olucas.webp",
+  "Glorious_Crystal_of_Gallantry_Resolute": "icons/Glorious_Crystal_of_Gallantry_Resolute.webp",
   "Prime_Cloud_Legion": "icons/Prime_Cloud_Legion.webp",
   "Absolute_Blade_Waltz": "icons/Absolute_Blade_Waltz.webp",
   "Loop_Wind_Shear": "icons/Loop_Wind_Shear.webp",
@@ -504,6 +526,11 @@ function img(key) {
 function row(iconKey, input, skillName, badges, desc) {
   const badgeHtml = badges || '<span style="display:inline-block;width:60px"></span>';
   return `<div class="skill-row">${img(iconKey)}<div class="skill-meta"><div class="skill-input">${input}</div><div class="skill-name">${skillName}</div></div><div class="skill-desc"><div class="skill-badge-col">${badgeHtml}</div><div class="skill-text-col">${desc}</div></div></div>`;
+}
+// One crystal: small icon + name (+ count). The icon hides itself if the file is missing.
+function crystal(key, name, count) {
+  const icon = ICONS[key] ? `<img class="crystal-icon" src="${ICONS[key]}" alt="" onerror="this.style.display='none'">` : '';
+  return `<span class="crystal">${icon}<span>${name}${count ? ' x' + count : ''}</span></span>`;
 }
 const SA  = `<span class="badge badge-sa">SA</span>`;
 const FG  = `<span class="badge badge-fg">FG</span>`;
@@ -585,6 +612,37 @@ document.getElementById('move-card').innerHTML = `
   ${row('Flow_Velum_Slash','LMB (off CD)','Flow: Velum Slash',IF_ONLY,'Spammable. Extra distance after movement skills. Knockback while off CD. Unprotected on CD. Can burn stamina too quickly if you\'re not paying attention.')}
 </div>
 <div class="move-note"><strong>Stamina management:</strong> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in F F and Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. Absolute: Blade Waltz from your hotbar also regens stamina. You can also linger in Shift LMB or Shift F (cast them without moving) to regen stamina. To mistify, hold the skill (for example Shift F), let go of F, then tap W, A, S, or D to teleport that way. It costs stamina, but it's an iFrame, so you can dodge a grab or CC at the last second. Avoid spamming LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>`;
+
+// ============================================================
+// AOS DATA - same row() helper. Format:
+//   row('IconKey', 'Slot', 'Item name', '', 'Crystals or effect')
+// No icon yet? Leave the key out of ICONS and a gray box shows.
+// ============================================================
+document.getElementById('aos-card').innerHTML = `
+<div class="skill-group">
+  <div class="skill-group-title">Weapons</div>
+  ${row('Resolute_Hwando','Hwando','Resolute Hwando','',`${crystal('Secruas_Flaming_Crystal','Secrua\'s Flaming Crystal',2)}`)}
+  ${row('Resolute_Gombangdae','Gombangdae','Resolute Gombangdae','',`${crystal('Crystal_of_Sacred_Darkness','Crystal of Sacred Darkness',2)}`)}
+  ${row('Resolute_Enlightened_Blade','Awakening','Enlightened Blade','',`<div class="crystal-line">${crystal('Glorious_Crystal_of_Gallantry_Olucas','Glorious Crystal of Gallantry - Olucas')}${crystal('Glorious_Crystal_of_Gallantry_Resolute','Glorious Crystal of Gallantry - Resolute')}</div>`)}
+</div>
+<div class="skill-group">
+  <div class="skill-group-title">Armor</div>
+  ${row('Resolute_Helmet','Helmet','Resolute Helmet','',`${crystal('Ultimate_Combined_Magic_Crystal_Hoom','Ultimate Combined Magic Crystal - Hoom',2)}`)}
+  ${row('Resolute_Armor','Armor','Resolute Armor','',`${crystal('Magic_Crystal_of_Infinity_Max_HP','Magic Crystal of Infinity - Max HP',2)}`)}
+  ${row('Resolute_Gloves','Gloves','Resolute Gloves','',`${crystal('Time_Spirits_Crystal_Plunder','Time Spirit\'s Crystal - Plunder',2)}`)}
+  ${row('Resolute_Shoes','Shoes','Resolute Shoes','',`${crystal('Missing_Captains_Crystal_Sail','Missing Captain\'s Crystal - Sail',2)}`)}
+</div>
+<div class="skill-group">
+  <div class="skill-group-title">Accessories</div>
+  ${row('Resolute_Earring','Earring','Resolute Earring','','Black Spirit\'s Rage Recovery +0.3% per 10 sec.')}
+  ${row('Resolute_Ring','Ring','Resolute Ring','','AP 20, Accuracy 12.')}
+  ${row('Resolute_Belt','Belt','Resolute Belt','','Weight Limit +80 LT.')}
+  ${row('Resolute_Necklace','Necklace','Resolute Necklace','','AP 30, Accuracy 20.')}
+</div>
+<div class="skill-group" style="margin-bottom:0">
+  <div class="skill-group-title">Alchemy Stone</div>
+  ${row('Resolute_Alchemy_Stone','Stone','Resolute: Destruction','','All AP +8, All Accuracy +10, Attack Speed +5%, Casting Speed +5%.')}
+</div>`;
 
 // ============================================================
 // TAB SWITCHING - no need to edit
