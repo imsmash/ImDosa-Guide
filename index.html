@@ -175,6 +175,24 @@
   .badge-iframe { background: #2a1010; color: #e05555; border: 1px solid #6a2020; }
 
   /* ============================================================
+     COOLDOWN BAR - mimics my in-game skill layout (6 columns)
+  ============================================================ */
+  .cd-bar {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px 6px; padding: 1rem 0.75rem;
+    background: var(--bg-secondary); border-radius: var(--radius-sm);
+  }
+  .cd-slot { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+  .cd-slot img { width: 100%; max-width: 46px; aspect-ratio: 1; border-radius: 8px; object-fit: cover; }
+  .cd-slot.framed img { border: 2px solid #8a1f1f; }
+  .cd-key { font-size: 10px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .cd-top-1 { grid-column: 2; grid-row: 1; }
+  .cd-top-2 { grid-column: 3; grid-row: 1; }
+  .cd-top-3 { grid-column: 4; grid-row: 1; }
+  .cd-bar .cd-slot.framed { grid-row: 2; }
+  @media (max-width: 500px) { .cd-key { font-size: 9px; } .cd-bar { gap: 12px 4px; padding: 0.85rem 0.5rem; } }
+
+  /* ============================================================
      COMBOS
   ============================================================ */
   .combo-card {
@@ -291,6 +309,21 @@
       <div class="link-row">
         <div class="link-label">Crystals<span>Crystal setup with reasoning</span></div>
         <a class="link-btn" href="https://garmoth.com/crystal-planner/imsmash" target="_blank" rel="noopener noreferrer">View on Garmoth →</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="skill-group-title">My cooldown bar</div>
+      <div class="combo-context" style="margin-bottom:0.75rem">How my skill bar is laid out in game.</div>
+      <div class="cd-bar">
+        <div class="cd-slot cd-top-1"><img src="icons/Cloud_Step.webp" alt="Cloud Step"><span class="cd-key">Shift + Space</span></div>
+        <div class="cd-slot cd-top-2"><img src="icons/Flow_Oblique_Cleave.webp" alt="Oblique Cleave"><span class="cd-key">Space</span></div>
+        <div class="cd-slot cd-top-3"><img src="icons/Absolute_Cloud_Shield.webp" alt="Cloud Shield"><span class="cd-key">S + F</span></div>
+        <div class="cd-slot framed"><img src="icons/Prime_Taeguk_IV.webp" alt="Taeguk IV"><span class="cd-key">Shift Q</span></div>
+        <div class="cd-slot framed"><img src="icons/Prime_Summer_Breeze_IV.webp" alt="Summer Breeze IV"><span class="cd-key">Shift RMB</span></div>
+        <div class="cd-slot framed"><img src="icons/Prime_Autumnal_Blitz.webp" alt="Autumnal Blitz"><span class="cd-key">Shift E</span></div>
+        <div class="cd-slot framed"><img src="icons/Prime_Spring_Frost.webp" alt="Spring Frost"><span class="cd-key">Shift LMB</span></div>
+        <div class="cd-slot framed"><img src="icons/Prime_Winter_Squall_IV.webp" alt="Winter Squall IV"><span class="cd-key">Shift F</span></div>
+        <div class="cd-slot framed"><img src="icons/Prime_Cloud_General.webp" alt="Cloud General"><span class="cd-key">C</span></div>
       </div>
     </div>
   </div>
