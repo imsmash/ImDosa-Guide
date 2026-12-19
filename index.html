@@ -175,6 +175,12 @@
   .badge-if  { background: #1f1a2e; color: #b08ee0; border: 1px solid #4a3570; }
   .badge-iframe { background: #2a1010; color: #e05555; border: 1px solid #6a2020; }
 
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px; padding: 4px 12px; border-radius: var(--radius-sm);
+    background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text);
+  }
+
   /* ============================================================
      SKILL COOLDOWN SLOT - mimics my in-game layout (6 columns)
   ============================================================ */
@@ -312,6 +318,16 @@
       </div>
     </div>
     <div class="card">
+      <div class="skill-group-title" style="margin-bottom:0.75rem">Reforge Stones</div>
+      <div class="chip-row">
+        <span class="chip">AP</span>
+        <span class="chip">DR</span>
+        <span class="chip">Crit Damage</span>
+        <span class="chip">Down Damage</span>
+        <span class="chip">BSR Regen</span>
+      </div>
+    </div>
+    <div class="card">
       <div class="skill-group-title" style="margin-bottom:0.75rem">My Skill Cooldown Slot</div>
       <div class="cd-bar">
         <div class="cd-slot cd-top-1"><img src="icons/Cloud_Step.webp" alt="Cloud Step"><span class="cd-key">Shift + Space</span></div>
@@ -420,7 +436,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>How do you manage your stamina?</div>
-        <div class="faq-a"><img class="faq-icon" src="icons/Absolute_Cloud_Shield.webp" alt="Cloud Shield"> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in <img class="faq-icon" src="icons/Prime_Flow_Blinding_Slash.webp" alt="Blinding Slash"> F F and <img class="faq-icon" src="icons/Flow_Oblique_Cleave.webp" alt="Oblique Cleave"> Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. <img class="faq-icon" src="icons/Absolute_Blade_Waltz.webp" alt="Absolute Blade Waltz"> Absolute: Blade Waltz from your hotbar also regens stamina. Avoid spamming <img class="faq-icon" src="icons/Flow_Velum_Slash.webp" alt="Velum Slash"> LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>
+        <div class="faq-a"><img class="faq-icon" src="icons/Absolute_Cloud_Shield.webp" alt="Cloud Shield"> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in <img class="faq-icon" src="icons/Prime_Flow_Blinding_Slash.webp" alt="Blinding Slash"> F F and <img class="faq-icon" src="icons/Flow_Oblique_Cleave.webp" alt="Oblique Cleave"> Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. <img class="faq-icon" src="icons/Absolute_Blade_Waltz.webp" alt="Absolute Blade Waltz"> Absolute: Blade Waltz from your hotbar also regens stamina. You can also linger in <img class="faq-icon" src="icons/Prime_Spring_Frost.webp" alt="Spring Frost"> Shift LMB or <img class="faq-icon" src="icons/Prime_Winter_Squall_IV.webp" alt="Winter Squall IV"> Shift F (cast them without moving) to regen stamina. To mistify, hold the skill (for example Shift F), let go of F, then tap W, A, S, or D to teleport that way. It costs stamina, but it's an iFrame, so you can dodge a grab or CC at the last second. Avoid spamming <img class="faq-icon" src="icons/Flow_Velum_Slash.webp" alt="Velum Slash"> LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>I keep getting CC'd out of S F (Cloud Shield), help!</div>
@@ -568,7 +584,7 @@ document.getElementById('move-card').innerHTML = `
   ${row('Moonlit_Haze','Shift Z','Moonlit Haze',IF_ONLY,'On-demand iframe. Disengage, dodge grabs, bait big skills.')}
   ${row('Flow_Velum_Slash','LMB (off CD)','Flow: Velum Slash',IF_ONLY,'Spammable. Extra distance after movement skills. Knockback while off CD. Unprotected on CD. Can burn stamina too quickly if you\'re not paying attention.')}
 </div>
-<div class="move-note"><strong>Stamina management:</strong> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in F F and Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. Absolute: Blade Waltz from your hotbar also regens stamina. Avoid spamming LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>`;
+<div class="move-note"><strong>Stamina management:</strong> S F (Cloud Shield) costs zero stamina - use it constantly. Weave in F F and Spacebar between movements: F F regens stamina while keeping you in SA on a low cooldown, and Spacebar doesn't use stamina but helps you keep moving forward. Absolute: Blade Waltz from your hotbar also regens stamina. You can also linger in Shift LMB or Shift F (cast them without moving) to regen stamina. To mistify, hold the skill (for example Shift F), let go of F, then tap W, A, S, or D to teleport that way. It costs stamina, but it's an iFrame, so you can dodge a grab or CC at the last second. Avoid spamming LMB (Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>`;
 
 // ============================================================
 // TAB SWITCHING - no need to edit
