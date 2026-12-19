@@ -463,6 +463,7 @@ const ICONS = {
   "Moonlit_Haze": "icons/Moonlit_Haze.webp",
   "Reverse_Blade_Waltz": "icons/Reverse_Blade_Waltz.webp",
   "Evasion": "icons/Evasion.webp",
+  "Morning_Fog": "icons/Morning_Fog.webp",
   "Prime_Cloud_Legion": "icons/Prime_Cloud_Legion.webp",
   "Absolute_Blade_Waltz": "icons/Absolute_Blade_Waltz.webp",
   "Loop_Wind_Shear": "icons/Loop_Wind_Shear.webp",
@@ -480,7 +481,7 @@ const ICONS = {
 // HELPER FUNCTIONS - no need to edit these
 // ============================================================
 function img(key) {
-  if (ICONS[key]) return `<img class="skill-icon" src="${ICONS[key]}" alt="${key}" onerror="this.style.display='none'">`;
+  if (ICONS[key]) return `<img class="skill-icon" src="${ICONS[key]}" alt="${key}" onerror="this.outerHTML='<div class=\\'skill-icon-placeholder\\'></div>'">`;
   return `<div class="skill-icon-placeholder"></div>`;
 }
 function row(iconKey, input, skillName, badges, desc) {
@@ -526,6 +527,7 @@ document.getElementById('skill-card').innerHTML = `
   ${row('Prime_Spring_Frost','Shift LMB','Prime: Spring Frost',FG,'Filler damage.')}
   ${row('Prime_Flow_Twin_Slash_III','LMB','Prime: Flow: Twin Slash III',FG,'Press LMB after major skills or CCs for a quick single hit of damage.')}
   ${row('Chain_Final_Slash','(hold LMB)','Chain: Final Slash',FG,'Hold after Twin Slash for extra damage.')}
+  ${row('Morning_Fog','E','Morning Fog (Magnus)',FG,'Big cone AoE with decent damage. Mainly used to debuff enemies: -15% attack, cast, and movement speed. Also an FG filler when Shift LMB and Shift F are on cooldown.')}
 </div>
 <div class="skill-group">
   <div class="skill-group-title">Re-CC</div>
@@ -546,10 +548,8 @@ document.getElementById('skill-card').innerHTML = `
 </div>
 <div class="skill-group">
   <div class="skill-group-title">Hotbar Skills</div>
-  <div class="lock-row">
-    <span class="lock-item">${img('Prime_Cloud_Legion')}<span style="font-size:13px">Prime: Cloud Legion</span></span>
-    <span class="lock-item">${img('Absolute_Blade_Waltz')}<span style="font-size:13px">Absolute: Blade Waltz</span></span>
-  </div>
+  ${row('Prime_Cloud_Legion','Hotbar','Prime: Cloud Legion','','Self buff. Can only be activated from the hotbar.')}
+  ${row('Absolute_Blade_Waltz','Hotbar','Absolute: Blade Waltz',SA,'Only the SA part of the skill comes out when used from the hotbar. The normal hotkey (E) is replaced by the Magnus skill Morning Fog.')}
 </div>`;
 
 // ============================================================
