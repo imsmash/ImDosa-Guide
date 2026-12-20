@@ -7,7 +7,7 @@
 
 <!-- Open Graph tags - controls how this link previews on Discord, Twitter, etc. -->
 <meta property="og:title" content="ImDosa - Succession Dosa PvP Guide">
-<meta property="og:description" content="Node War / Siege PvP guide for Succession Dosa by ImSmash. Gear, skills, combos, movement, and FAQ.">
+<meta property="og:description" content="Succession Dosa PvP guide by ImSmash. Gear, skills, combos, movement, AOS, and FAQ.">
 <meta property="og:url" content="https://imsmash.github.io/ImDosa-Guide/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#d4af37">
@@ -267,6 +267,7 @@
   .faq-q { font-size: 15px; font-weight: 600; margin-bottom: 0.5rem; color: var(--gold); display: flex; align-items: flex-start; gap: 10px; }
   .faq-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-sm); background: #2e2710; color: var(--gold); border: 1px solid #5a4a18; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
   .faq-icon { width: 20px; height: 20px; border-radius: 4px; vertical-align: middle; margin: 0 2px; object-fit: cover; }
+  .wip-banner { display: inline-block; margin: 0 0 0.6rem 32px; padding: 3px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--gold); background: #2e2710; border: 1px solid #5a4a18; border-radius: var(--radius-sm); }
   .faq-a { font-size: 14px; color: var(--text-muted); line-height: 1.7; padding-left: 32px; }
   .lock-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 8px 0; }
   .lock-item { display: inline-flex; align-items: center; gap: 8px; }
@@ -333,16 +334,26 @@
         <a class="link-btn" href="https://garmoth.com/skill-addon-planner/imsmash" target="_blank" rel="noopener noreferrer">View on Garmoth →</a>
       </div>
       <div class="link-row">
-        <div class="link-label">Crystals<span class="tip-row"><span class="tip"><strong>Uncapped</strong> ImHybrid</span><span>Swap one All AP crystal for DR or Accuracy if needed.</span></span><span class="tip"><strong>Capped</strong> ImT2</span></div>
+        <div class="link-label">Crystals<span>Crystal setups for uncapped and capped</span></div>
         <a class="link-btn" href="https://garmoth.com/crystal-planner/imsmash" target="_blank" rel="noopener noreferrer">View on Garmoth →</a>
       </div>
     </div>
     <div class="card">
-      <div class="skill-group-title" style="margin-bottom:0.75rem">Reforge Stones</div>
+      <div class="skill-group-title" style="margin-bottom:0.75rem">Crystals</div>
+      <div class="combo-context" style="margin-bottom:0.4rem">Uncapped</div>
+      <div class="chip-row">
+        <span class="chip">ImHybrid</span>
+      </div>
+      <div class="combo-context" style="margin:0.4rem 0 0">Swap one All AP crystal for DR or Accuracy if needed.</div>
+      <div class="combo-context" style="margin:0.9rem 0 0.4rem">Capped</div>
+      <div class="chip-row">
+        <span class="chip">ImT2</span>
+      </div>
+      <div class="skill-group-title" style="margin:1.5rem 0 0.75rem">Reforge Stones</div>
       <div class="combo-context" style="margin-bottom:0.4rem">Uncapped</div>
       <div class="chip-row">
         <span class="chip">All AP</span>
-        <span class="chip">All DR</span>
+        <span class="chip">All Damage Reduction</span>
         <span class="chip">Down Attack</span>
         <span class="chip">Crit Damage</span>
         <span class="chip">BSR Recovery</span>
@@ -503,6 +514,12 @@
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>How do you manage your stamina?</div>
         <div class="faq-a"><img class="faq-icon" src="icons/Prime_Flow_Blinding_Slash.webp" alt="Blinding Slash"> F F (Prime: Flow: Blinding Slash) and <img class="faq-icon" src="icons/Absolute_Blade_Waltz.webp" alt="Absolute Blade Waltz"> Absolute: Blade Waltz (from your hotbar) have short cooldowns and regen stamina without moving you. Use them whenever you stop to regen stamina. <img class="faq-icon" src="icons/Absolute_Cloud_Shield.webp" alt="Cloud Shield"> S F (Absolute: Cloud Shield) and <img class="faq-icon" src="icons/Flow_Oblique_Cleave.webp" alt="Oblique Cleave"> Spacebar (Flow: Oblique Cleave) cost zero stamina, but they move you, unlike F F and Absolute: Blade Waltz. Avoid spamming <img class="faq-icon" src="icons/Flow_Velum_Slash.webp" alt="Velum Slash"> LMB (Flow: Velum Slash) just to move - drains stamina fast and goes unprotected on cooldown.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-badge">Q</span>What is mistify?</div>
+        <div class="wip-banner">WIP</div>
+        <div class="faq-a">Mistify is a Dosa-only trick. Hold a skill (for example <img class="faq-icon" src="icons/Prime_Winter_Squall_IV.webp" alt="Winter Squall IV"> Shift F), let go of the skill key, then tap W, A, S, or D to teleport that way. It costs stamina, but it's an iFrame, so you can dodge a grab or CC at the last second.</div>
+        <div class="faq-a" style="margin-top:0.6rem">It works on <img class="faq-icon" src="icons/Prime_Taeguk_IV.webp" alt="Taeguk IV"> Shift Q, <img class="faq-icon" src="icons/Prime_Autumnal_Blitz.webp" alt="Autumnal Blitz"> Shift E, <img class="faq-icon" src="icons/Prime_Spring_Frost.webp" alt="Spring Frost"> Shift LMB, and <img class="faq-icon" src="icons/Prime_Winter_Squall_IV.webp" alt="Winter Squall IV"> Shift F. It does not work on <img class="faq-icon" src="icons/Prime_Summer_Breeze_IV.webp" alt="Summer Breeze IV"> Shift RMB.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q"><span class="faq-badge">Q</span>I keep getting CC'd out of S F (Cloud Shield), help!</div>
