@@ -189,8 +189,10 @@
   .crystal-line { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
   .crystal { display: inline-flex; align-items: center; gap: 7px; }
   .crystal-icon { width: 26px; height: 26px; border-radius: 5px; object-fit: cover; flex-shrink: 0; }
+  .chip img { width: 24px; height: 24px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
+    display: inline-flex; align-items: center; gap: 8px;
     font-size: 13px; padding: 4px 12px; border-radius: var(--radius-sm);
     background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text);
   }
@@ -331,12 +333,6 @@
         <div class="link-label">Crystals<span class="tip-row"><span class="tip"><strong>Uncapped</strong> ImHybrid</span><span>Swap one All AP crystal for DR or Accuracy if needed.</span></span><span class="tip"><strong>Capped</strong> ImT2</span></div>
         <a class="link-btn" href="https://garmoth.com/crystal-planner/imsmash" target="_blank" rel="noopener noreferrer">View on Garmoth →</a>
       </div>
-      <div class="link-row">
-        <div class="link-label">Artifacts<span class="tip"><strong>Uncapped</strong> <img src="icons/Dehkias_Heralding_Artifact.webp" alt="Dehkia's Heralding Artifact" onerror="this.style.display='none'"> Dehkia's Heralding Artifact - All Damage Reduction</span><span class="tip"><strong>Capped</strong> <img src="icons/Kehelles_Artifact.webp" alt="Kehelle's Artifact" onerror="this.style.display='none'"> Kehelle's Artifact - Max HP</span></div>
-      </div>
-      <div class="link-row">
-        <div class="link-label">Lightstones<span class="tip"><strong>Uncapped</strong> <img src="icons/Amplified_Lightstone_Iron_Wall.webp" alt="Amplified Lightstone of Earth: Iron Wall" onerror="this.style.display='none'"> 4x Amplified Lightstone of Earth: Iron Wall</span><span class="tip"><strong>Capped</strong> <img src="icons/Amplified_Lightstone_Frenzy.webp" alt="Amplified Lightstone of Fire: Frenzy" onerror="this.style.display='none'"> 4x Amplified Lightstone of Fire: Frenzy</span></div>
-      </div>
     </div>
     <div class="card">
       <div class="skill-group-title" style="margin-bottom:0.75rem">Reforge Stones</div>
@@ -355,6 +351,24 @@
         <span class="chip">Down Attack</span>
         <span class="chip">Crit Damage</span>
         <span class="chip">BSR Recovery</span>
+      </div>
+      <div class="skill-group-title" style="margin:1.5rem 0 0.75rem">Artifacts</div>
+      <div class="combo-context" style="margin-bottom:0.4rem">Uncapped</div>
+      <div class="chip-row">
+        <span class="chip"><img src="icons/Dehkias_Heralding_Artifact.webp" alt="Dehkia's Heralding Artifact" onerror="this.style.display='none'">Dehkia's Heralding Artifact - All Damage Reduction</span>
+      </div>
+      <div class="combo-context" style="margin:0.9rem 0 0.4rem">Capped</div>
+      <div class="chip-row">
+        <span class="chip"><img src="icons/Kehelles_Artifact.webp" alt="Kehelle's Artifact" onerror="this.style.display='none'">Kehelle's Artifact - Max HP</span>
+      </div>
+      <div class="skill-group-title" style="margin:1.5rem 0 0.75rem">Lightstones</div>
+      <div class="combo-context" style="margin-bottom:0.4rem">Uncapped</div>
+      <div class="chip-row">
+        <span class="chip"><img src="icons/Amplified_Lightstone_Iron_Wall.webp" alt="Amplified Lightstone of Earth: Iron Wall" onerror="this.style.display='none'">4x Amplified Lightstone of Earth: Iron Wall</span>
+      </div>
+      <div class="combo-context" style="margin:0.9rem 0 0.4rem">Capped</div>
+      <div class="chip-row">
+        <span class="chip"><img src="icons/Amplified_Lightstone_Frenzy.webp" alt="Amplified Lightstone of Fire: Frenzy" onerror="this.style.display='none'">4x Amplified Lightstone of Fire: Frenzy</span>
       </div>
     </div>
     <div class="card">
