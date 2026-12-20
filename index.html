@@ -208,6 +208,9 @@
   .cd-slot { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
   .cd-slot img { width: 100%; max-width: 46px; aspect-ratio: 1; border-radius: 8px; object-fit: cover; }
   .cd-key { font-size: 10px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .cd-bar.cd-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cd-name { font-size: 10px; color: var(--text-muted); line-height: 1.2; }
+  .cd-slot .skill-icon-placeholder { width: 100%; max-width: 46px; height: auto; aspect-ratio: 1; border-radius: 8px; }
   .cd-top-1 { grid-column: 2; grid-row: 1; }
   .cd-top-2 { grid-column: 3; grid-row: 1; }
   .cd-top-3 { grid-column: 4; grid-row: 1; }
@@ -383,6 +386,16 @@
         <div class="cd-slot framed"><img src="icons/Prime_Spring_Frost.webp" alt="Spring Frost"><span class="cd-key">Shift LMB</span></div>
         <div class="cd-slot framed"><img src="icons/Prime_Winter_Squall_IV.webp" alt="Winter Squall IV"><span class="cd-key">Shift F</span></div>
         <div class="cd-slot framed"><img src="icons/Prime_Cloud_General.webp" alt="Cloud General"><span class="cd-key">C</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="skill-group-title" style="margin-bottom:0.75rem">My Hotbar Loadout</div>
+      <div class="cd-bar cd-five">
+        <div class="cd-slot"><img src="icons/Prime_Cloud_Legion.webp" alt="Cloud Legion" onerror="this.outerHTML='<div class=&quot;skill-icon-placeholder&quot;></div>'"><span class="cd-key">1</span><span class="cd-name">Cloud Legion</span></div>
+        <div class="cd-slot"><img src="icons/Krogdalos_Sanctuary.webp" alt="Krogdalo's Sanctuary" onerror="this.outerHTML='<div class=&quot;skill-icon-placeholder&quot;></div>'"><span class="cd-key">2</span><span class="cd-name">Krogdalo's Sanctuary</span></div>
+        <div class="cd-slot"><img src="icons/Absolute_Blade_Waltz.webp" alt="Blade Waltz" onerror="this.outerHTML='<div class=&quot;skill-icon-placeholder&quot;></div>'"><span class="cd-key">3</span><span class="cd-name">Blade Waltz</span></div>
+        <div class="cd-slot"><img src="icons/Sturdy_Whale_Tendon_Potion.webp" alt="Sturdy Whale Tendon Potion" onerror="this.outerHTML='<div class=&quot;skill-icon-placeholder&quot;></div>'"><span class="cd-key">F1</span><span class="cd-name">Whale Tendon Potion</span></div>
+        <div class="cd-slot"><img src="icons/Sturdy_Whale_Tendon_Elixir.webp" alt="Sturdy Whale Tendon Elixir" onerror="this.outerHTML='<div class=&quot;skill-icon-placeholder&quot;></div>'"><span class="cd-key">F2</span><span class="cd-name">Whale Tendon Elixir</span></div>
       </div>
     </div>
   </div>
